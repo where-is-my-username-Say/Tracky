@@ -142,3 +142,4 @@ html[data-ct-cb=on] .fr .t.g,html[data-ct-cb=on] .fr .v.g{stroke:#2F7FD1}html[da
 .tl :is(p,small) a:not(.tl-btn){color:inherit;text-decoration:underline;text-underline-offset:3px}.tl a:focus-visible,.tk-brd button:focus-visible{outline:3px solid var(--ct-brand);outline-offset:-3px}
 .tk-sos{border-width:2px}.tk-sos ul{margin:8px 0 14px;padding-inline-start:20px}.tk-sos li{margin:4px 0}.tk-wl2{margin-top:10px}
 .cx-order[hidden],.cx-more[hidden]{display:none}.cx-list li[role=button]{cursor:pointer}.cx-list li:focus-visible{outline:3px solid var(--ct-brand);outline-offset:2px}
+.pv h3{font-size:13.500px;overflow-wrap:break-word}.pv .eq{font-size:20px}

@@ -4,6 +4,19 @@ import {LANGS,BRAND,openIn} from './app/app/lang.js';import {menu} from './app/a
 const saved=()=>{try{return localStorage.getItem('ct-lang')||localStorage.getItem('g6-lang')}catch{return null}},K=saved(),lang=BRAND[K]?K:'en',at={ar:0,ur:1,zh:2,es:3}[lang];
 /** English: [Arabic, Urdu, Chinese, Spanish]. */
 export const T={
+"Start the 3D scene":["شغّل المشهد ثلاثي الأبعاد", "تھری ڈی منظر چلائیں", "播放三维场景", "Iniciar la escena 3D"],
+"Your day. One ring.":["يومك. حلقة واحدة.", "آپ کا دن۔ ایک حلقہ۔", "你的一天，一个圆环。", "Tu día. Un anillo."],
+"Food and water fill one half. Movement and sleep fill the other. When both are full, the gold ball lights up.":["الطعام والماء يملآن نصفاً، والحركة والنوم يملآن النصف الآخر. وعندما يكتملان تضيء الكرة الذهبية.", "کھانا اور پانی ایک حصہ بھرتے ہیں، حرکت اور نیند دوسرا۔ دونوں بھر جائیں تو سنہری گیند روشن ہوتی ہے۔", "饮食和饮水填满一半，运动和睡眠填满另一半。两半都满时，金球亮起。", "La comida y el agua llenan una mitad. El movimiento y el sueño, la otra. Cuando ambas están llenas, se enciende la bola dorada."],
+"{0} foods, with calories as a range.":["{0} طعاماً مع نطاق للسعرات.", "{0} کھانے، کیلوریز ایک حد کی صورت میں۔", "{0} 种食物，热量以范围显示。", "{0} alimentos, con las calorías como un rango."],
+"Three cups a day with three teaspoons each make {0} teaspoons of sugar in one week.":["ثلاثة أكواب يومياً بثلاث ملاعق في كل كوب تساوي {0} ملعقة سكر في الأسبوع.", "روزانہ تین کپ، ہر کپ میں تین چمچ: ہفتے میں {0} چمچ چینی۔", "每天三杯，每杯三茶匙，一周就是 {0} 茶匙糖。", "Tres tazas al día con tres cucharaditas cada una son {0} cucharaditas de azúcar en una semana."],
+"Short lessons with moving pictures. Each one names its source.":["دروس قصيرة برسوم متحركة، ولكل درس مصدره.", "متحرک تصویروں والے مختصر سبق۔ ہر سبق اپنا ماخذ بتاتا ہے۔", "带动画的小课程，每课都注明来源。", "Lecciones cortas con imágenes animadas. Cada una indica su fuente."],
+"Your data is yours":["بياناتك لك", "آپ کا ڈیٹا آپ کا ہے", "你的数据属于你", "Tus datos son tuyos"],
+"Tracky has no server. Your records stay on your phone, and in your own Google Drive if you sign in.":["ليس لتراكي خادم. تبقى سجلاتك على هاتفك، وفي Google Drive الخاص بك إذا سجّلت الدخول.", "ٹریکی کا کوئی سرور نہیں۔ آپ کا ریکارڈ آپ کے فون پر رہتا ہے، اور سائن اِن کرنے پر آپ کی اپنی Google Drive میں۔", "Tracky 没有服务器。你的记录保存在手机上；登录后，也会保存在你自己的 Google Drive 中。", "Tracky no tiene servidor. Tus registros se quedan en tu teléfono y, si inicias sesión, en tu propio Google Drive."],
+"Point your phone camera at a code.":["وجّه كاميرا هاتفك نحو رمز.", "اپنے فون کا کیمرا کسی کوڈ پر کریں۔", "用手机相机对准二维码。", "Apunta la cámara del teléfono a un código."],
+"Try it on your phone":["جرّبه على هاتفك", "اپنے فون پر آزمائیں", "用手机试试", "Pruébalo en tu teléfono"],
+"Touch the screen to explore":["المس الشاشة للاستكشاف", "دیکھنے کے لیے اسکرین کو چھوئیں", "触摸屏幕，开始探索", "Toca la pantalla para explorar"],
+"Showcase":["العرض", "نمائش", "展示", "Presentación"],
+"Website":["الموقع", "ویب سائٹ", "网站", "Sitio web"],
 'How it works':['كيف يعمل','یہ کیسے کام کرتا ہے','使用方法','Cómo funciona'],'What’s inside':['ماذا يوجد في الداخل','اس میں کیا ہے','里面有什么','Qué incluye'],'Download':['التنزيل','ڈاؤن لوڈ','下载','Descargar'],
 'A health app for your food, water, movement and sleep.':['تطبيق صحي لطعامك ومائك وحركتك ونومك.','کھانے، پانی، حرکت اور نیند کے لیے صحت کی ایپ۔','关注饮食、饮水、运动和睡眠的健康应用。','Una aplicación de salud para tu comida, agua, movimiento y sueño.'],'Get the app':['احصل على التطبيق','ایپ حاصل کریں','获取应用','Obtener la aplicación'],
 'On your phone?':['على هاتفك؟','اپنے فون پر؟','想用手机？','¿En tu teléfono?'],'Point the camera here.':['وجّه الكاميرا إلى هنا.','کیمرا یہاں کریں۔','用相机对准这里。','Apunta la cámara aquí.'],'Tap all four. See what happens.':['اضغط الأربعة وشاهد ما يحدث.','چاروں کو چھوئیں اور دیکھیں کیا ہوتا ہے۔','点一下这四个，看看会怎样。','Toca los cuatro y mira qué pasa.'],

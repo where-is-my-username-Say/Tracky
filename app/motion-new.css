@@ -31,3 +31,7 @@ body:is(.reduced,.lite) .screen *,body:is(.reduced,.lite) .dialog{animation:none
 /* Reduced motion and Lite visuals win over everything above */
 @media(prefers-reduced-motion:reduce){*:not(#_):not(#_):not(#_),*:not(#_):not(#_):not(#_)::before,*:not(#_):not(#_):not(#_)::after{animation:none!important;transition:none!important}}
 body:is(.reduced,.lite):not(#_):not(#_):not(#_) *{animation:none!important;transition:none!important}
+
+/* No live scene on this phone: the picture itself drifts slowly, so the page is never frozen. */
+@media(prefers-reduced-motion:no-preference){html[data-ct-hero=poster] body:not(.reduced,.lite) .hero-poster{animation:hp-drift 13s ease-in-out infinite alternate;transform-origin:50% 62%}}@keyframes hp-drift{from{transform:scale(1.02) rotate(-1.6deg)}to{transform:scale(1.1) rotate(1.8deg)}}
+.hero-play{position:absolute;z-index:3;inset-inline-end:20px;top:calc(92px + var(--ct-sat,0px));display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 12px;border-radius:23px;border:1px solid #ffffff55;background:#0008;color:#fff;font:700 15px/1.2 Inter,sans-serif}.hero-play svg{width:22px;height:22px;fill:currentColor}
