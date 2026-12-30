@@ -61,3 +61,4 @@ h2{font-size:clamp(36px,5.5vw,68px)}.hero{display:grid;align-items:start;padding
 @media(min-width:900px){.sc[data-s=get] .sc-tip{display:none}}:root:not([lang=en]) .sc-s.s-hello h2{font-size:clamp(84px,19vw,330px);letter-spacing:-.055em;line-height:1}
 @media(max-width:899px){:root:not([lang=en]) .sc-s.s-hello h2{font-size:26vw}}
 .sc-bg>img{inset:0 auto 0 50%;width:min(100vw,62vh);translate:-50% 0;object-fit:cover;-webkit-mask:radial-gradient(ellipse closest-side,#000 45%,transparent);mask:radial-gradient(ellipse closest-side,#000 45%,transparent)}
+.s3d{position:fixed;z-index:99;inset:auto 8px 8px;margin:0;padding:10px 12px;border-radius:12px;background:#000d;color:#fff;font:600 13px/1.4 monospace;overflow-wrap:anywhere;pointer-events:none}

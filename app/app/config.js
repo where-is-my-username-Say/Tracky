@@ -1,4 +1,4 @@
-export const VERSION='2.1.0';
+export const VERSION='2.1.1';
 /** Development-only gallery. */
 export const MOTION_LAB=false;
 /** Google sign-in for the website and iPhone version: paste the "Web application" OAuth client ID here. It is public, not a secret. */
