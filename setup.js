@@ -2,7 +2,7 @@ import {STAGE} from './app/hero/stage.js';
 /** What the team can change: the showcase and the themes. Order: the built-in values, then setup.json (for every visitor), then what was changed on this device in ?team. */
 export const EXPO=/^tracky-expo[.-]/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 export const NAMES=['Pearl and emerald','Muscat night','Coral warmth','Harbour blue','Desert sand','Raspberry blush','Raspberry sunshine','Electric violet','Violet and lime','Obsidian ice','Obsidian racing','Amethyst night','Midnight navy','Forest oasis','Mocha rose','Burgundy bloom'];
-export const IDS=['hello','ring','food','karak','time','learn','private','get'];
+export const IDS=['hello','ring','food','time','learn','private','get'];
 export const DEF={on:true,after:15,each:8,phone:true,qr:'l',go:'site',corner:true,scenes:IDS.map(id=>({id,on:true,t:'',l:''})),site:0,mode:'scene',list:[0,3,7,2,13],mine:[]};
 const KEY='tx-setup',ok=x=>x&&typeof x==='object'&&!Array.isArray(x),col=c=>/^#[0-9a-f]{6}$/i.test(c),num=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d,str=(s,n)=>String(s??'').slice(0,n);
 /** Nothing from a link or a file is used before it has been checked. */
