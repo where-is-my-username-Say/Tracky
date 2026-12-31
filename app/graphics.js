@@ -4,7 +4,6 @@ const root=document.documentElement;let H,host,stage,seen=false,overlay=false,sc
 const theme=()=>+root.dataset.ctTheme||0;const quiet=()=>calm()?'reduced motion is on in phone settings':document.body.classList.contains('reduced')?'reduced motion':document.body.classList.contains('lite')?'light mode':'';
 const saver=()=>{try{return document.body.dataset.graphics==='eco'&&localStorage.getItem('g6-graphics')==='eco'}catch{return false}};const allowed=()=>!quiet()&&!saver();
 const post=(m,t)=>H?.post(m,t);const look=()=>{const [s,h,p]=stageOf(theme());return{stage:s,hi:h,pal:p,page:s}};const tell=()=>{root.dataset.ctHero=info.mode;dispatchEvent(new CustomEvent('ct-hero'))};
-const show=()=>{try{return JSON.parse(localStorage.getItem('ct-prefs')||'{}').exhibition}catch{return false}};
 function sync(){const on=!!(H&&host&&seen&&started&&!overlay&&!document.hidden&&!scrolling&&!busy&&allowed());post({k:'run',on});info.on=on;return on}
 function start(){if(H||!allowed()||!host)return;H=hero({look,ultra:document.body.dataset.graphics==='ultra',hold:!!window.CT_HERO_HOLD,onState:s=>{Object.assign(info,s);hint();tell()},onStats:d=>Object.assign(info,d)});H.mount=place;H.kick=sync;H.start()}
 const place=()=>{const c=H?.canvas;if(!c||!stage)return;stage.querySelector('.hero-poster').after(c);if(stage.offsetWidth)post({k:'size',w:Math.round(stage.offsetWidth),h:Math.round(stage.offsetHeight),dpr:devicePixelRatio})};
@@ -22,5 +21,5 @@ addEventListener('coretrack-launch-complete',()=>{started=true;attach();setTimeo
 /* The GPU belongs to whatever is moving: the scene holds its frame during scrolling and page or sheet motion. */
 let st;addEventListener('scroll',()=>{if(!H)return;if(!scrolling){scrolling=1;sync()}clearTimeout(st);st=setTimeout(()=>{scrolling=0;sync()},160)},{passive:true});
 let bt;window.CoreTrackHero={busy(ms){busy=1;sync();clearTimeout(bt);bt=setTimeout(()=>{busy=0;sync()},ms)},info:()=>({...info,seen}),send:post,ask:()=>post({k:'stats'}),still:()=>post({k:'still'})};
-document.addEventListener('visibilitychange',()=>{sync();if(!document.hidden)post({k:'wake',s:90})});setInterval(()=>{if(info.on&&show())post({k:'wake',s:90,hot:0})},40000);
+document.addEventListener('visibilitychange',()=>{sync();if(!document.hidden)post({k:'wake',s:90})});
 window.G6Ambient={attach,setOverlay(v){overlay=!!v;sync()},stats:()=>({mode:info.mode,paused:!info.on,drawCalls:info.drawCalls||0,triangles:info.triangles||0})};

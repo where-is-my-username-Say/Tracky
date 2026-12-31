@@ -4,9 +4,8 @@ import "./graphics.js";import "./scroll.js";import init from "./group6_ui.js";im
 await init();bindThemes();
 const [{boot},{launchCoreTrack},prefs]=await Promise.all([import("./app/main.js"),import("./launch.js"),import("./app/prefs.js")]);
 await boot();
-// Full opening on first run and in exhibition mode; about half the time on later launches.
+// Full opening on first run; about half the time on later launches.
 let seen=false;try{seen=localStorage.getItem('ct-launched')==='1';localStorage.setItem('ct-launched','1')}catch{}
 if('serviceWorker'in navigator&&!window.CoreTrackNative&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-const {gate,gateNeeded}=await import('./app/signin.js'),{guest}=await import('./app/store.js');if(prefs.get('exhibition')&&gateNeeded())guest();
-launchCoreTrack(seen&&!prefs.get('exhibition')?1.7:1,gateNeeded()?gate:null);
+const {gate,gateNeeded}=await import('./app/signin.js');launchCoreTrack(seen?1.7:1,gateNeeded()?gate:null);
 </script></body></html>

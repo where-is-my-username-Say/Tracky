@@ -45,9 +45,8 @@ export const PAGES=()=>{const a=S.who(),T=window.CoreTrackThemes;return{
   sw('kcal','fire',L('Show calories','أظهر السعرات'),'',()=>S.cfg('showK',true),v=>S.setCfg('showK',v)),sw('pork','pin',L('Show dishes with pork','أظهر أطباقاً فيها لحم خنزير'),'',()=>S.cfg('pork',false),v=>S.setCfg('pork',v)),
   opt('unit','drop',L('Blood sugar unit','وحدة سكر الدم'),[['mmol/L','mmol/L'],['mg/dL','mg/dL']],()=>S.data().gu||'mmol/L',v=>S.set('gu',v)),
   canInstall()?go('install','phone',L('Install Tracky','تثبيت أثر'),L('Its own icon. Works without internet.','أيقونة خاصة. يعمل دون إنترنت.'),installApp):null,
-  pf('exhibition','expo',t('expo'),t('expoD')),go('tour','flag',L('Exhibition tour','جولة المعرض'),L('A made-up person, so visitors can try everything','شخص تجريبي ليجرّب الزوار كل شيء'),()=>ALL.demo()),
   go('replay','play',L('Replay the introduction','أعد عرض المقدمة'),'',(e,s)=>{s?.close();setTimeout(()=>core('#replay-intro')?.click(),isReduced()?0:320)}),go('reset','reset',t('reset'),t('resetD'),resetAll,{warn:1}),
-  MOTION_LAB&&!prefs.get('exhibition')?go('lab','lab',t('lab'),t('labD'),()=>import('../lab/lab.js').then(x=>x.openLab()).catch(()=>saved(false))):null]},
+  MOTION_LAB?go('lab','lab',t('lab'),t('labD'),()=>import('../lab/lab.js').then(x=>x.openLab()).catch(()=>saved(false))):null]},
  help:{i:'help',t:L('Help and about','المساعدة وعن التطبيق'),l:[go('sources','book',L('Official sources','المصادر الرسمية'),'',()=>ALL.sources()),go('how','calc',L('How we calculate','كيف نحسب'),L('Calories, ranges and the ring','السعرات والنطاقات والحلقة'),how),go('legal','legal',t('legal'),t('legalD'),openLegal),go('about','info',t('about'),`<span dir="ltr">${VERSION}</span>`,openAbout)]}}};
 /** Every setting that exists now: [page, setting]. */
 export const ALLSET=()=>Object.entries(PAGES()).flatMap(([k,g])=>g.l.filter(Boolean).map(x=>[k,x]));
