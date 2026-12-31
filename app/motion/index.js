@@ -1,0 +1,2 @@
+/** MotionSystem: the only entry point screens and the Motion Lab import from. */
+export * from './tokens.js';export * from './reduced.js';export * from './pool.js';export * from './spring.js';export * from './glide.js';export * from './transitions.js';export * from './gesture.js';export * from './shared.js';export * from './morph.js';export * from './interaction.js';export * from './loading.js';export * from './feedback.js';export * from './haptics.js';export * from './drop.js';export * from './tide.js';

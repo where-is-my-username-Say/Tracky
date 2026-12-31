@@ -1,0 +1,72 @@
+/* Exact five supplied palettes drive the whole app, not only the chooser. */
+:root{--ct-base:#FAF9F6;--ct-card:#fff;--ct-ink:#161B1A;--ct-line:#E8E5DE;--ct-brand:#0C7C59;--ct-act:#C93A2D;--ct-muted:color-mix(in srgb,var(--ct-ink) 72%,var(--ct-card));--ct-tint:color-mix(in srgb,var(--ct-card) 86%,var(--ct-accent,var(--ct-brand)));--ct-warm:color-mix(in srgb,var(--ct-card) 87%,var(--ct-act));--ct-subtle:color-mix(in srgb,var(--ct-card) 75%,var(--ct-base))}
+
+@media(prefers-reduced-motion:reduce){}
+
+html[data-ct-theme],html[data-ct-theme] body{background:var(--ct-base);color:var(--ct-ink)}
+html[data-ct-theme] body{--obsidian:var(--ct-base);--graphite:var(--ct-card);--forest:var(--ct-card);--surface:var(--ct-card);--ivory:var(--ct-ink);--ink:var(--ct-ink);--muted:var(--ct-muted);--section-accent:var(--ct-brand);--lime:var(--ct-brand);--teal:var(--ct-brand);--coral:var(--ct-act);--edge:var(--ct-line);--glass-frost:color-mix(in srgb,var(--ct-card) 72%,transparent);--glass-sheet:var(--ct-card);--glass-solid:var(--ct-card)}
+html[data-ct-theme] .app:before{background:radial-gradient(ellipse at 85% 15%,color-mix(in srgb,var(--ct-brand) 8%,transparent),transparent 50%),var(--ct-base)}
+html[data-ct-theme] .atmosphere-ready .app:before{background:transparent}
+html[data-ct-theme]:not([data-ct-theme="0"]) .atmosphere-canvas{display:none}
+html[data-ct-theme] #ct-backdrop{background:radial-gradient(circle at 50% 45%,var(--ct-card),var(--ct-base) 65%)}
+html[data-ct-theme] :is(#ct-overlay,#ct-slot,.brand,.screen-heading h1,.section-top h2,.hero-copy p,.tile h3,.home-compact .compact-text,.settings strong,.profile-summary,.versus-player span,.preview-row>span,.dialog.glass){color:var(--ct-ink)}
+html[data-ct-theme] :is(.hero h1 strong,.cinematic-home h1 strong,.eyebrow,#main .screen-heading .eyebrow,.home-text-link,.lesson-meta,.lesson-meta>span:first-child,.lesson-body>.icon,.pulse-value strong,.versus-divider,.preview-match-pair>b,.preview-match-pair>div>span:last-child,.dialog .preview-metric strong,.graphics-option[aria-pressed=true] .quality-indicator){color:var(--ct-brand)}
+html[data-ct-theme] :is(p,.screen-heading p,.hero-copy p,.tile p,.lesson-body p,.pulse-copy p,.profile-summary p,.settings p,.section-top>span,.status,.home-feature .status,.home-compact .status,.dialog .preview-header,.dialog #dialog-desc,.dialog #dialog-extra>p,.preview-metric p,.preview-metric>span,.preview-metric small,.preview-row>small,.preview-state>span:last-child,.preview-signal>span,.preview-signal>small,.preview-match>span,.preview-match>small,.versus-foot,.versus-player strong,.graphics-panel>p,.graphics-option small,.nutrition-copy p,.food-library p,.food-photo-label,.pulse-value span,.home-compact>.chev){color:var(--ct-muted)}
+html[data-ct-theme] :is(.home-feature,.pulse-showcase.home-feature){--feature-bg:var(--ct-card);--feature-muted:var(--ct-muted);--feature-ink:var(--ct-ink);border-color:var(--ct-line)}
+html[data-ct-theme] :is(.home-heart,.pulse-showcase.home-feature){--feature-bg:var(--ct-warm)}
+html[data-ct-theme] :is(.home-sleep,.home-nutrition-feature){--feature-bg:var(--ct-tint)}
+html[data-ct-theme] :is(.home-compact-group,.tile,.nutrition-tools .tile,.settings-list,.settings,.profile-summary,.versus-panel,.lesson-feature,.lesson-diabetes,.lesson-image,.lesson-diabetes .lesson-image,.lesson-body,.food-library,.nutrition-editorial,.graphics-panel,.graphics-option,.block,.block.nutrition,.block.competition){background:var(--ct-card);border-color:var(--ct-line);color:var(--ct-ink)}
+html[data-ct-theme] :is(.food-library,.nutrition-editorial,.profile-summary){background:var(--ct-tint)}
+html[data-ct-theme] :is(.home-compact-icon,.tile .symbol,.profile-setting-icon,.preview-symbol,.dialog .symbol,.library-icon,.brand-mark){background:var(--ct-tint);color:var(--ct-brand)}
+html[data-ct-theme] :is(.primary,.cinematic-home .home-primary,.welcome-controls .primary,#ct-theme-confirm){background:var(--ct-act);color:var(--ct-act-ink,#fff);border-color:var(--ct-act)}
+html[data-ct-theme] .cinematic-home .hero-bottom{background:var(--ct-card);box-shadow:0 8px 20px #0002}
+html[data-ct-theme] .cinematic-home.hero{background:transparent;box-shadow:none}
+html[data-ct-theme] .cinematic-home.hero:before{background:radial-gradient(ellipse at 70% 50%,color-mix(in srgb,var(--ct-brand) 9%,transparent),transparent 65%)}
+html[data-ct-theme] :is(.page-hero,.page-hero.learn-hero,.page-hero.health-hero,.page-hero.compete-hero,.page-hero.profile-hero){background:var(--ct-card);color:var(--ct-ink)}
+html[data-ct-theme] .preview{color:var(--ct-muted);background:var(--ct-card);border-color:var(--ct-line)}
+html[data-ct-theme] .preview:before{background:var(--ct-brand)}
+html[data-ct-theme] .nav-wrap{background:linear-gradient(0deg,color-mix(in srgb,var(--ct-base) 70%,transparent),transparent)}
+html[data-ct-theme] body .nav.glass{background:color-mix(in srgb,var(--ct-card) 73%,transparent);border-color:var(--ct-line);box-shadow:0 7px 20px #0002}
+html[data-ct-theme] body .dialog.glass{background:color-mix(in srgb,var(--ct-card) 92%,transparent);border-color:var(--ct-line)}
+html[data-ct-theme] body:is(.lite,[data-graphics=eco],[data-render-tier="0"]) :is(.nav.glass,.dialog.glass){background:var(--ct-card)}
+html[data-ct-theme] #nav button{color:var(--ct-muted)}
+html[data-ct-theme] #nav button.active{color:var(--ct-brand)}
+html[data-ct-theme] .nav-indicator{background:var(--ct-tint);box-shadow:none}
+html[data-ct-theme] .dialog.glass::backdrop{background:color-mix(in srgb,var(--ct-base) 65%,#0005)}
+html[data-ct-theme] :is(.dialog .feature-preview,.preview-metric,.preview-state,.preview-match,.preview-signal,.preview-row,.preview-fluid>div){background:var(--ct-subtle);border-color:var(--ct-line);color:var(--ct-ink)}
+html[data-ct-theme] :is(.dialog .close,.graphics-option[aria-pressed=true]){background:var(--ct-tint);border-color:var(--ct-brand);color:var(--ct-ink)}
+html[data-ct-theme] :is(.signal-grid span,.sheet-grip:before){border-color:var(--ct-line)}
+html[data-ct-theme] :is(.quality-indicator,.toggle-thumb,.section-back,.nutrition-copy .eyebrow,.nutrition-copy .status,.food-library .status){color:var(--ct-brand)}
+html[data-ct-theme] .toggle{background:var(--ct-line)}
+html[data-ct-theme] .settings[aria-pressed=true] .toggle{background:var(--ct-brand)}
+html[data-ct-theme] :is(.welcome,.welcome[data-theme=learn],.welcome[data-theme=compete]){background:var(--ct-base);color:var(--ct-ink);--welcome-accent:var(--ct-brand);--welcome-glow:var(--ct-tint)}
+html[data-ct-theme] .welcome::backdrop{background:var(--ct-base)}
+html[data-ct-theme] :is(.welcome p,.welcome-actions button,.welcome-back){color:var(--ct-muted)}
+html[data-ct-theme] .welcome h1 strong{color:var(--ct-brand)}
+html[data-ct-theme] .welcome-actions .welcome-language{color:var(--ct-brand)!important}
+html[data-ct-theme] .welcome-progress span{background:var(--ct-line)}
+html[data-ct-theme] .welcome-progress .filled{background:var(--ct-brand)}
+
+
+#ct-theme-title{font-size:calc(24px*var(--ct-text,1));margin:0 0 14px}
+.ct-theme-options{display:grid;gap:8px;margin-bottom:16px}
+.ct-theme-option{display:flex;align-items:center;min-height:56px;gap:10px;border:1px solid var(--ct-line);padding:12px;border-radius:14px;font-size:calc(14px*var(--ct-text,1));font-weight:600;cursor:pointer;line-height:1.3}
+.ct-theme-option:has(input:checked){border-color:var(--ct-brand);background:var(--ct-tint)}
+.ct-theme-option input{accent-color:var(--ct-brand);width:18px;height:18px;margin:0;flex:none}
+.ct-theme-swatches{display:flex;margin-inline-start:auto;overflow:hidden;flex:none;border:1px solid var(--ct-line);border-radius:8px}
+.ct-theme-swatches i{width:16px;height:20px;display:block}
+#ct-theme-confirm{width:100%;min-height:52px}
+@media(max-width:340px){.ct-theme-option{padding:10px 8px;gap:7px}.ct-theme-swatches i{width:12px}}
+/* Match the specificity of the prior quality-dependent material rules. */
+html[data-ct-theme] body:not(.lite):not([data-graphics=eco]):not([data-render-tier="0"]) .nav.glass{background:color-mix(in srgb,var(--ct-card) 73%,transparent);border-color:var(--ct-line);box-shadow:0 7px 20px #0002;backdrop-filter:blur(12px) saturate(145%);-webkit-backdrop-filter:blur(12px) saturate(145%)}
+html[data-ct-theme] body:not(.lite):not([data-graphics=eco]):not([data-render-tier="0"]) .dialog.glass{background:var(--ct-card);border-color:var(--ct-line)}
+html[data-ct-theme] #nav button:not(.active):hover{color:var(--ct-brand);background:transparent}
+html[data-ct-dark="true"] .cinematic-home .ambient-visual.home-sculpture{opacity:.7}
+html[data-ct-dark="true"] .cinematic-home .hero-copy{text-shadow:0 2px 8px #111a1880}
+
+/* Eleven choices: only the option list scrolls, keeping confirmation visible. */
+
+#ct-theme-title,#ct-theme-confirm{flex:none}
+
+html[data-ct-theme="8"] .nav-indicator{background:color-mix(in srgb,var(--ct-card) 78%,#723BFA)}
+html[data-ct-theme="8"] .home-sleep{--feature-bg:color-mix(in srgb,var(--ct-card) 87%,#723BFA)}

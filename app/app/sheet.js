@@ -1,0 +1,14 @@
+import {ms,EASE,isReduced,drag,Spring,hideToast,pour} from '../motion/index.js';import {t} from './i18n.js';
+/** Page sheets for About, Legal and the Motion Lab. Back closes the top sheet first; closing mid-open reverses from the current frame. */
+const stack=[];
+export function openSheet({id,title,body,full=false,dir}){const opener=document.activeElement,d=document.createElement('dialog');d.className='cx-sheet'+(full?' cx-full':'');d.id=id;d.setAttribute('aria-labelledby',id+'-t');if(dir)d.dir=dir;
+ d.innerHTML=`<header><i class="cx-grip" aria-hidden="true"></i><h2 id="${id}-t"></h2><button class="close" aria-label="${t('close')}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="cx-body"></div>`;
+ d.querySelector('h2').textContent=title;const b=d.querySelector('.cx-body');typeof body==='string'?b.innerHTML=body:b.append(body);document.body.append(d);d.showModal();window.G6Ambient?.setOverlay(true);
+ const H=()=>d.offsetHeight||600;let a=isReduced()?null:d.animate([{transform:'translate3d(0,100%,0)'},{transform:'none'}],{duration:ms('modal'),easing:EASE.out}),closing=false;/* the page is still below the screen here, so its rows are measured one frame later */if(a)requestAnimationFrame(()=>{const l=[];for(const n of b.querySelectorAll('.tl>*,.st>*,.tl-list>*,.settings-list>*,.tk-q>*'))if(!n.querySelector('.tl-list>*,.settings-list>*,.tk-q>*'))l.push(n);pour(l.length?l:b.children,{off:d.getBoundingClientRect().top-(innerHeight-d.offsetHeight)})});
+ const y=new Spring(0,v=>d.style.transform=v?`translate3d(0,${Math.max(0,v)}px,0)`:'',{precision:.2});
+ const s={close(){if(closing)return;closing=true;hideToast();const end=()=>{const i=stack.indexOf(s);if(i>=0)stack.splice(i,1);d.close();d.remove();if(!stack.length)window.G6Ambient?.setOverlay(false);if(opener?.isConnected)opener.focus({preventScroll:true});dispatchEvent(new CustomEvent('ct-sheet-closed',{detail:id}))};
+  if(isReduced())return end();const from=getComputedStyle(d).transform;y.stop();a?.cancel();d.classList.add('is-closing');a=d.animate([{transform:from},{transform:`translate3d(0,${H()}px,0)`}],{duration:ms('release')*1.1,easing:EASE.inOut,fill:'forwards'});a.onfinish=end},dialog:d,body:b};
+ d.querySelector('.close').onclick=s.close;d.addEventListener('cancel',e=>{e.preventDefault();s.close()});
+ drag(d.querySelector('header'),{axis:'y',filter:e=>!e.target.closest('button'),move:g=>y.jump(g.dy>0?g.dy:0),end:g=>{if(!g.cancelled&&(g.dy>H()*.28||g.vy>800))s.close();else y.to(0,{velocity:g.vy})}});
+ stack.push(s);return s}
+export const sheetBack=()=>{const s=stack.at(-1);if(!s)return false;s.close();return true};export const closeAll=()=>[...stack].forEach(s=>s.close());export const sheetsOpen=()=>stack.length;
