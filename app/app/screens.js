@@ -1,4 +1,4 @@
-import {rtl,tag} from './lang.js';import {pulse,isReduced,haptic,enterPage,EASE,ms} from '../motion/index.js';import {t,ar} from './i18n.js';import {settings,seg} from './settings.js';import {labels,jarCard} from './live.js';import {ALL} from './health.js';import {finder,ownStart} from './meals.js';import {LESSONS} from './lessons.js';import * as S from './store.js';
+import {bandPage} from './band.js';import {rtl,tag} from './lang.js';import {pulse,isReduced,haptic,enterPage,EASE,ms} from '../motion/index.js';import {t,ar} from './i18n.js';import {settings,seg} from './settings.js';import {labels,jarCard} from './live.js';import {ALL} from './health.js';import {LESSONS} from './lessons.js';import * as S from './store.js';
 /** Adds Phase 13 content to the markup Rust renders. Everything here is a preview: no health values, people or scores are claimed. */
 const ic=d=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.split('|').map(p=>`<path d="${p}"/>`).join('')}</svg>`;
 const I={chev:'m9 6 6 6-6 6',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z|m20 20-4-4',x:'m6 6 12 12M18 6 6 18',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',list:'M4 6h16M4 12h16M4 18h16',sort:'M4 7h10M4 12h7M4 17h4|M18 6v12m-3-3 3 3 3-3',shuffle:'M4 7h4l8 10h4M4 17h4l2.5-3M14 9l2-2h4|m18 4 3 3-3 3m0 4 3 3-3 3',
@@ -25,14 +25,14 @@ R.learn=m=>{const grid=m.querySelector('.lesson-grid');if(!grid)return;const nav
  m.querySelector('.cx-flips').closest('section').after(loop);const lb=live(loop.querySelector('.cx-loop'));lb.onclick=()=>pulse(lb,'cx-again')};
 /** Food types in foods.js → the groups of this page: [name, icon colour]. */
 /** The Food page holds the same list as "Add food": region, country, search, filters and every food. */
-R.nutrition=m=>{const lib=m.querySelector('.food-library');if(!lib)return;const s=section(t('dishes'),'','<div class="tl fd-page"></div>');lib.closest('section').after(s);s.querySelector('.fd-page').append(finder(i=>ALL.foodAt(i),ownStart()))};
+R.nutrition=bandPage;
 R.compete=m=>{const v=m.querySelector('.versus-panel');if(!v)return;v.querySelectorAll('.player-art img').forEach((i,n)=>{i.src=`art/player-${'ab'[n]}.webp`});live(v);
  m.querySelector('.compete-team .home-feature-copy .feature-arrow')?.before(el(`<span class="cx-stack" role="img" aria-label="${t('team')}">${['a','b','a','b'].map((x,i)=>`<i style="--i:${i}"><img src="art/player-${x}.webp" alt=""></i>`).join('')}</span>`));
  const rows=()=>{const q=S.data().scores.slice(0,5);return q.length?`<ol>${q.map((x,i)=>`<li><b>${i+1}</b><i><img src="art/player-${i%2?'b':'a'}.webp" alt=""></i><strong>${x.n.replace(/[&<>"]/g,'')}</strong><span><em>${x.p}</em> ${t('pts')}</span></li>`).join('')}</ol>`:`<p>${t('boardEmpty')}</p>`};
  const s=section(t('board'),t('boardSub'),`<div class="cx-board"></div>`),bx=s.querySelector('.cx-board');const draw=()=>{if(!bx.isConnected&&bx._m)return removeEventListener('ct-data',draw);bx._m=1;bx.innerHTML=rows()};v.closest('section').after(s);draw();addEventListener('ct-data',draw)};
 R.profile=settings;
 /* Below-the-fold sections wait for the first painted frame, so a tab change answers at once. */
-const DEFER={learn:1,nutrition:1};
+const DEFER={learn:1};
 /** Rust replaces the screen on every route and language change; enhance each fresh one once, before it paints. */
 export function enhance(){const m=document.querySelector('#main'),s=m?.querySelector('.screen:not(.leaving)')||m;if(!s||s.dataset.cx||!s.children.length)return;const page=document.body.dataset.page;if(!R[page])return;s.dataset.cx=page;const run=()=>{if(!s.isConnected||s.classList.contains('leaving'))return;R[page](s);labels(s);window.G6Scroll?.attach()};if(DEFER[page]&&!isReduced())setTimeout(()=>(window.requestIdleCallback||(f=>f()))(run,{timeout:300}),420);else run();if(!document.documentElement.classList.contains('ct-launching'))enterPage(s)}
 export function start(){enhance();new MutationObserver(enhance).observe(document.querySelector('#main'),{childList:true,subtree:false})}

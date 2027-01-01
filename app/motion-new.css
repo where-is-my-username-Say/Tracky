@@ -3,7 +3,7 @@
 .screen .hero-copy>*,.screen .screen-heading>*,.screen .nutrition-copy>*,.screen .hero-bottom,.screen .nutrition-food-photo{animation:none!important}
 .dialog[open],.dialog[open].closing,.dialog[open] *{animation:none!important}
 #nav button.active .icon,#nav button .icon{animation:none!important}.nav-indicator{display:none!important}
-#nav{position:relative;gap:0!important;padding:8px!important}.ct-ind{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/5);border-radius:16px;background:var(--ct-tint);box-shadow:inset 0 1px 0 var(--ct-glass-rim);will-change:transform;z-index:0}[dir=rtl] .ct-ind{left:auto;right:8px}#nav button{z-index:1;background:none!important;box-shadow:none!important;transition:none!important}
+#nav{position:relative;gap:0!important;padding:8px!important}.ct-ind{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/6);border-radius:16px;background:var(--ct-tint);box-shadow:inset 0 1px 0 var(--ct-glass-rim);will-change:transform;z-index:0}[dir=rtl] .ct-ind{left:auto;right:8px}#nav button{z-index:1;background:none!important;box-shadow:none!important;transition:none!important}
 button,.dialog,.settings,.cx-btn{transition-property:scale,translate,opacity!important}
 button.touch-down{scale:.965!important;transition-duration:60ms!important}button{transition-duration:240ms;transition-timing-function:cubic-bezier(.3,1.5,.5,1)}
 .home-feature,.lesson-feature,.versus-panel,.food-library,.tile{transition:scale 320ms cubic-bezier(.3,1.4,.5,1)!important}
