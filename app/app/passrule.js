@@ -15,6 +15,10 @@ export function count(x,day,n,t){const was=x?.log?.[day]||0;if(n<=was)return x;r
 export const buyWeek=(x,t)=>points(x)<WEEK?x:{...x,sp:(x.sp||0)+1,u:longer(x,t,7)};
 /** at: when the server first saw this code with this person. The same code never counts twice. */
 export const redeem=(x,code,days,at,t)=>(x?.c||[]).includes(code)?x:{...x,c:[...(x?.c||[]),code],u:t-at<6e5?longer(x,t,days):Math.max(x?.u||0,at+days*DAY)};
+/** What the server knows about an account, [{days, at, id}], as a pass. It comes back on a new phone, also without the Drive backup. */
+export const fromServer=l=>{const a=[...(l||[])].filter(r=>r.days>0&&r.at>0).sort((p,q)=>p.at-q.at);return a.length?{u:a.reduce((u,r)=>Math.max(u,r.at)+r.days*DAY,0),c:a.map(r=>'@'+r.id)}:null};
+/** The pass of the diary and the one from the server together: the longer time, all codes, and the points of the diary. */
+export const both=(x,y)=>!y?x:{...x,u:Math.max(x?.u||0,y.u),c:[...new Set([...(x?.c||[]),...y.c])]};
 /** A code as people type it. */
 export const tidy=s=>{const c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===8?c.slice(0,4)+'-'+c.slice(4):''};
 
