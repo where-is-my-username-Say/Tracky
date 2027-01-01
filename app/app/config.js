@@ -1,4 +1,4 @@
-export const VERSION='2.6.1';
+export const VERSION='2.7.0';
 /** Development-only gallery. */
 export const MOTION_LAB=false;
 /** Google sign-in for the website and iPhone version: paste the "Web application" OAuth client ID here. It is public, not a secret. */
@@ -10,5 +10,7 @@ export const GOOGLE_ANDROID_READY=true;
 export const SERVER_URL='';
 /** Tracky Pass: the Android app opens with a coupon code. The website and the iPhone version have no Google sign-in yet, so they stay open. false switches the pass off everywhere. */
 export const PASS_ON=true;
+/** Shows the subscription (1 OMR, paid in person). Off until there are codes with the right number of days for it. */
+export const PASS_SUB=false;
 /** Where a code is checked. Public, not a secret. Its host is also PASS_HOST in MainActivity.java. */
 export const PASS_URL='https://tracky-pass.balochnajool.workers.dev';

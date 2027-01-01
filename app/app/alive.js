@@ -1,6 +1,6 @@
 /** Widgets that answer each other. A tap sends a small wave through the page. When something is logged, a drop flies to every widget that changed and the others lean towards it. */
 import {tide,swell,fly,tether,shown} from '../motion/index.js';
-const W='.hj,.hq>button,.tk-dc,.tk-ed,.tk-rmd,.hg button,.cx-ring,.home-feature,.home-compact,.lesson-feature,.tile,.versus-panel,.cx-flip,.cx-loop,.cx-topics,.cx-board,.cx-chapters,.tl-btn,.settings-list,.st-find,.tl-list,.home-text-link,.home-primary',IN='.cx-body>*>*';
+const W='.hj,.hq>button,.tk-dc,.tk-ed,.tk-rmd,.hg button,.ln-n,.cx-ring,.home-feature,.home-compact,.lesson-feature,.tile,.versus-panel,.cx-flip,.cx-loop,.cx-topics,.cx-board,.cx-chapters,.tl-btn,.settings-list,.st-find,.tl-list,.home-text-link,.home-primary',IN='.cx-body>*>*';
 const top=()=>[...document.querySelectorAll('dialog[open]:not(.is-closing,#welcome)')].at(-1),page=()=>document.querySelector('#main .screen:not(.leaving)');
 /** The widgets of what is on top: the page, or the open sheet. A widget inside another one is part of it. */
 export const widgets=()=>{const d=top(),r=d||page();return r?[...r.querySelectorAll(d?IN:W)].filter(n=>d||!n.parentElement.closest(W)):[]};
