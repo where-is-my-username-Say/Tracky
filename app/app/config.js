@@ -1,8 +1,8 @@
-export const VERSION='2.5.0';
+export const VERSION='2.6.0';
 /** Development-only gallery. */
 export const MOTION_LAB=false;
 /** Google sign-in for the website and iPhone version: paste the "Web application" OAuth client ID here. It is public, not a secret. */
-export const GOOGLE_CLIENT_ID='';
+export const GOOGLE_CLIENT_ID='1080520786022-f1she1gia6jrat2hd2ut0v85p50q1enp.apps.googleusercontent.com';
 /** Set to true after the Android OAuth client is registered with package om.group6.health.preview and the signing fingerprint in docs/GOOGLE-SIGN-IN.md. */
 export const GOOGLE_ANDROID_READY=true;
 /** Address of the Tracky server (folder server/), such as 'https://api.example.com', with no slash at the end. Empty = there is no server, and the app says so.

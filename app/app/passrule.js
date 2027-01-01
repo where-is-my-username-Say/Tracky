@@ -1,8 +1,8 @@
 /** The sums of Tracky Pass. No page imports here, so the tests can run it.
  * State: {u: open until (ms), c: codes used, log: {day: band quests done}, sp: weeks bought with points, g: 1 when the five days for earlier users were given}. */
-const DAY=864e5;export const QUESTS=[['steps',3000],['steps',6000],['dist',3000],['act',20],['sleep',7]],WEEK=100;
+const DAY=864e5;export const QUESTS=[['steps',3000],['steps',6000],['dist',3000],['act',20],['sleep',7]],/** For people without a watch: the phone counts the steps, the rest is the diary. */NOWATCH=[['steps',3000],['steps',6000],['water',6],['meals',3],['mood',1]],WEEK=100;
 /** How many of the five are done. now: {steps, dist, act, sleep} as the band reported them, without anything typed. */
-export const done=now=>QUESTS.map(([k,n])=>(now[k]||0)>=n);
+export const done=(now,list=QUESTS)=>list.map(([k,n])=>(now[k]||0)>=n);
 export const active=(x,t)=>(x?.u||0)>t;
 export const left=(x,t)=>Math.max(0,Math.ceil(((x?.u||0)-t)/DAY));
 /** One point for each quest and five more for all of them: ten a day at most. */
