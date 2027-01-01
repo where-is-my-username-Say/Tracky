@@ -12,7 +12,7 @@ function lens(w,h,r){const k=`${w}x${h}x${r}`;if(maps.has(k))return maps.get(k);
  if(maps.size>24){const [a,b]=maps.entries().next().value;document.getElementById(b)?.remove();maps.delete(a)}maps.set(k,id);return id}
 const fitTo=e=>{const w=Math.round(e.offsetWidth),h=Math.round(e.offsetHeight);if(w<40||h<30)return;const r=Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius)||0,w/2,h/2);e._lens=lens(w,h,Math.round(r));e.style.setProperty('--lens',`url(#${e._lens})`)};
 /* Bending is the costly part, so only the three surfaces that came on screen last may do it. */
-const MAX=3,seen=new Set();const deal=()=>{const l=[...seen].filter(e=>e.isConnected),on=quality>1?l.slice(-MAX):[];for(const e of l)if(on.includes(e))fitTo(e);else e.style.removeProperty('--lens')};
+const MAX=matchMedia('(pointer: coarse)').matches?0:3/* a bent backdrop is drawn again for every frame that moves under it: too much for a phone, where the glass stays frosted */,seen=new Set();const deal=()=>{const l=[...seen].filter(e=>e.isConnected),on=quality>1?MAX?l.slice(-MAX):[]:[];for(const e of l)if(on.includes(e))fitTo(e);else e.style.removeProperty('--lens')};
 /* Quality falls by itself when frames are lost while glass is moving: 3 moving lens, 2 still lens, 1 frosted, 0 is only for people who choose solid glass. It comes back the next time Tracky opens. */
 let quality=3,late=0,count=0,prev=0,looking=false;const drop=()=>{quality--;late=count=0;document.documentElement.dataset.lq=quality;deal()};
 const look=now=>{if(!busy){looking=false;return}if(prev){count++;if(now-prev>34)late++;if(count>=45){if(late/count>.5&&quality>1)drop();late=count=0}}prev=now;requestAnimationFrame(look)};let busy=0;
